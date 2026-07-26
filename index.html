@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="メジャーの目盛りを楽しく読む、小学生向けの無料ゲームです。" />
+    <title>メジャーよみよみゲーム</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header>
+        <p class="eyebrow">あそんで まなぼう</p>
+        <h1>メジャーよみよみゲーム</h1>
+        <p class="intro">赤いせんが しめす ながさは、何 cm かな？</p>
+      </header>
+
+      <section class="level-panel" aria-label="むずかしさをえらぶ">
+        <p>むずかしさ</p>
+        <div class="level-buttons" role="group">
+          <button class="level-button active" type="button" data-level="easy">やさしい<br /><small>1 cm ずつ</small></button>
+          <button class="level-button" type="button" data-level="normal">ふつう<br /><small>少し 細かく</small></button>
+          <button class="level-button" type="button" data-level="hard">チャレンジ<br /><small>小さい目盛り ずつ</small></button>
+        </div>
+      </section>
+
+      <section class="ruler-type-panel" aria-label="メジャーの目盛りをえらぶ">
+        <p>メジャーの 小さい目盛りを えらぼう</p>
+        <div class="ruler-type-buttons" role="group">
+          <button class="ruler-type-button active" type="button" data-ruler-step="1">0.1 cm ずつ<br /><small>1 mm 目盛り</small></button>
+          <button class="ruler-type-button" type="button" data-ruler-step="2">0.2 cm ずつ<br /><small>2 mm 目盛り</small></button>
+        </div>
+      </section>
+
+      <section class="question-card" aria-labelledby="question-title">
+        <div class="question-topline">
+          <p id="question-title">もんだい <span id="question-number">1</span> / 10</p>
+          <p class="score">せいかい: <span id="score">0</span> こ</p>
+        </div>
+        <div class="ruler-wrap">
+          <div id="ruler" class="ruler" aria-label="目盛りのついたメジャー"></div>
+        </div>
+        <form id="answer-form" class="answer-area">
+          <label for="answer">こたえ</label>
+          <input id="answer" name="answer" inputmode="decimal" autocomplete="off" placeholder="たとえば 4.5" required />
+          <span class="unit">cm</span>
+          <button type="submit">こたえる！</button>
+        </form>
+        <p id="message" class="message" role="status" aria-live="polite">目盛りをよく見て、数字を入れよう！</p>
+        <button id="next-button" class="next-button" type="button" hidden>つぎの もんだい →</button>
+      </section>
+
+      <section class="hint-card">
+        <h2>目盛りの よみかた</h2>
+        <ul>
+          <li>いちばん 長い せんは <strong>1 cm</strong>。</li>
+          <li>まんなかの せんは <strong>0.5 cm</strong>。</li>
+          <li>いちばん 小さい せんは <strong id="smallest-tick">1 mm（0.1 cm）</strong>。</li>
+          <li>ほんものの メジャーは、しゅるいに よって 目盛りが ちがうよ。</li>
+        </ul>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
